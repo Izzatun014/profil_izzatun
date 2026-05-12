@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Pribadi Saya</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <style>
+      .container {
+        background: #f4efe7;
+        padding: 20px;
+        margin: 30px;
+        border-radius: 20px;
+      }
+
+      .judul {
+        text-align: center;
+        font-size: 80px;
+        letter-spacing: 1px;
+        color: #5e5245;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.08);
+        margin-bottom: 60px;
+      }
+
+      .foto-profil {
+        display: flex;
+        justify-content: space-around;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .foto-profil img {
+        border-radius: 50%;
+        border: 5px solid white;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      }
+
+      .foto-profil .nama {
+        font-size: 40px;
+        margin: 0;
+      }
+
+      .foto-profil .nim {
+        font-size: 15px;
+        margin: 0;
+      }
+
+      .foto-profil .deskripsi {
+        width: 300px;
+      }
+
+      .foto-profil .identity {
+        border-left: 3px solid #a4907c;
+        padding-left: 15px;
+      }
+
+      .identity-right {
+        border: none !important;
+      }
+
+      .identity p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+      }
+
+      .identity i {
+        color: #8d7b68;
+        margin-right: 8px;
+      }
+
+      .garis-nama {
+        width: 120px;
+        height: 3px;
+        background-color: #463e35;
+        border: none;
+        margin: 10px 0;
+      }
+
+      hr {
+        margin: 50px;
+        border-bottom: 1px solid #b4b4b4;
+        opacity: 0.6;
+      }
+
+      .subjudul {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 35px;
+        color: #6d5f50;
+        position: relative;
+      }
+
+      .tabel-biodata {
+        background: white;
+        padding: 20px;
+        margin: 10px;
+      }
+
+      .tabel-biodata table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 2px solid #8d7b68;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+
+      .tabel-biodata th,
+      .tabel-biodata td {
+        border: 1px solid #8d7b68;
+        padding: 12px;
+        text-align: left;
+      }
+
+      .tabel-biodata th {
+        background: #a4907c;
+        color: white;
+      }
+
+      .biodata-lengkap {
+        border-radius: 20px;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .hobi,
+      .aktivitas,
+      .tabel-biodata {
+        background-color: #f4efe7;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        padding: 25px;
+        border-radius: 25px;
+        margin: 20px;
+        width: 100%;
+        max-width: 400px;
+        border: 2px solid #d9b08c;
+      }
+
+      .biodata-lengkap h2 {
+        background-color: #a4907c;
+        border-radius: 15px;
+        padding: 10px;
+        color: #faf5ef;
+        text-align: center;
+        margin-top: 8px;
+        margin-bottom: 25px;
+      }
+
+      .hobi li,
+      .aktivitas li {
+        margin-top: 25px;
+        padding-bottom: 18px;
+        line-height: 1.7;
+        font-size: 18px;
+        list-style: none;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .hobi i {
+        color: rgb(255, 150, 150);
+      }
+
+      .aktivitas i {
+        color: rgb(184, 255, 175);
+      }
+
+      i {
+        margin-right: 10px;
+        padding: 5px;
+      }
+
+      .formulir {
+        background: white;
+        padding: 30px;
+        border-radius: 25px;
+        max-width: 700px;
+        margin: auto;
+        margin-top: 50px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      }
+
+      .formulir h2 {
+        background: #a4907c;
+        color: white;
+        padding: 12px;
+        border-radius: 15px;
+        text-align: center;
+      }
+
+      .formulir label {
+        font-weight: 600;
+        display: inline-block;
+        margin-top: 15px;
+      }
+
+      .formulir input[type="text"],
+      .formulir input[type="email"] {
+        width: 90%;
+        padding: 12px 16px;
+        margin: 8px 0 18px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+      }
+
+      .formulir input[type="radio"],
+      .formulir input[type="checkbox"] {
+        margin-right: 8px;
+      }
+
+      .formulir p {
+        margin-top: 12px;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .formulir button {
+        background: #a4907c;
+        padding: 12px;
+        width: 150px;
+        border: none;
+        color: white;
+        border-radius: 15px;
+        font-weight: bold;
+        transition: 0.3s;
+        margin-top: 20px;
+        cursor: pointer;
+      }
+
+      .formulir button:hover {
+        transform: scale(1.05);
+      }
+
+      footer {
+        margin-top: 30px;
+        text-align: center;
+        color: #777;
+      }
+
+      @media (max-width: 1200px) {
+        .judul {
+          font-size: 60px;
+        }
+
+        .foto-profil {
+          display: block;
+          text-align: center;
+        }
+
+        .foto-profil .identity {
+          text-align: center;
+        }
+
+
+        .foto-profil .nama {
+          font-size: 30px;
+          margin-top: 40px;
+        }
+
+        .foto-profil .identity .deskripsi {
+          width: 100%;
+        }
+
+        .foto-profil .identity-right {
+          border-right: 3px solid #a4907c !important;
+          padding-left: 15px;
+        }
+
+        .garis-nama {
+          display: none;
+        }
+
+        .biodata-lengkap {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <div class="container">
+      <h1 id="judul-utama" class="judul" title="Halaman Profil Pribadi">
+        Profil Pribadi
+      </h1>
+
+      <!-- Profil Utama -->
+      <div class="foto-profil">
+        <div class="identity">
+          <p class="nama"><b>Izzatun Nafsiah</b></p>
+
+          <p class="nim">
+            <b>246250014 - Mahasiswa Informatika</b>
+          </p>
+
+          <p class="deskripsi">
+            Saya adalah seorang aktivis muslimah yang memiliki komunitas dakwah
+            dan senang belajar hal yang baru. Pantang menyerah sebelum tercapai,
+            itu adalah prinsip saya. Hobi saya merajut, membaca novel, dan menonton drama Korea.
+          </p>
+
+        </div>
+
+        <img src="images/izzatun.png" alt="foto-izza" width="220" height="220">
+
+        <div class="identity identity-right">
+          <p class="nama">
+            <b>Kontak & Motto</b>
+          </p>
+
+          <hr class="garis-nama">
+
+          <p>
+            <i class="fa-solid fa-envelope"></i>
+            izzatunnafsiah308@gmail.com
+          </p>
+
+          <p>
+            <i class="fa-brands fa-square-instagram"></i>
+            @izzatn_nf
+          </p>
+
+          <p>
+            <i class="fa-solid fa-location-dot"></i>
+            Palu, Sulawesi Tengah
+          </p>
+
+          <p class="deskripsi">
+            <i class="fa-solid fa-quote-left"></i>
+            Dunia sementara, akhirat selamanya.
+          </p>
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- Biodata dan Hobi -->
+      <h2 class="subjudul">Tentang Saya</h2>
+
+      <div class="biodata-lengkap">
+        <div class="tabel-biodata">
+          <h2>
+            <i class="fa-solid fa-id-badge" style="color: #ffe0b2"></i>
+            Biodata Izzatun
+          </h2>
+
+          <table>
+            <tr>
+              <th>Nama</th>
+              <td>Izzatun Nafsiah</td>
+            </tr>
+
+            <tr>
+              <th>Tanggal Lahir</th>
+              <td>18-Agustus-2006</td>
+            </tr>
+
+            <tr>
+              <th>Alamat</th>
+              <td>Jln. Diponegoro NO.85C</td>
+            </tr>
+
+            <tr>
+              <th>Email</th>
+              <td>izzatunnafsiah308@gmail.com</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="hobi">
+          <h2><i class="fa-solid fa-heart"></i>Hobi Izzatun</h2>
+
+          <ol>
+            <li><i class="fa-solid fa-1"></i>Merajut</li>
+            <li><i class="fa-solid fa-2"></i>Membaca Novel</li>
+            <li><i class="fa-solid fa-3"></i>Menonton Drama Korea</li>
+          </ol>
+        </div>
+
+        <div class="aktivitas">
+          <h2><i class="fa-solid fa-star"></i>Aktivitas Favorit</h2>
+
+          <ul>
+            <li><i class="fa-solid fa-kitchen-set"></i>Memasak</li>
+            <li><i class="fa-solid fa-bed"></i>Tidur</li>
+            <li><i class="fa-solid fa-burger"></i>Makan</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Formulir -->
+      <div class="formulir">
+        <h2>
+          <i class="fa-solid fa-pen-to-square"></i>
+          Formulir Biodata
+        </h2>
+        
+        <form>
+          <label for="name">Nama</label><br>
+          <input type="text" placeholder="Contoh: Siti Aisyah" /><br>
+          
+          <label for="email">Email</label><br>
+          <input type="email" placeholder="Contoh: sitiaisyah09@gmail.com"><br >
+          
+          <p>Jenis Kelamin</p>
+          
+          <input type="radio" value="Laki-laki" name="gender">
+          <label>Laki-laki</label>
+          
+          <input type="radio" value="Perempuan" name="gender">
+          <label>Perempuan</label><br />
+          
+          <p>Hobi</p>
+          
+          <input type="checkbox" id="hobi1">
+          <label for="hobi1">Membaca</label><br>
+          
+          <input type="checkbox" id="hobi2">
+          <label for="hobi2">Memasak</label><br>
+          
+          <input type="checkbox" id="hobi3">
+          <label for="hobi3">Mendengarkan Musik</label><br>
+          
+          <input type="checkbox" id="hobi4">
+          <label for="hobi4">Olahraga</label><br>
+          
+          <input type="checkbox" id="hobi5">
+          <label for="hobi5">Lainnya</label><br>
+          
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
+      
+      <!-- Footer -->
+      <footer>
+        <p>© 2026 Izzatun Nafsiah | Tugas HTML Dasar</p>
+      </footer>
+    </div>
+  </body>
+</html>
